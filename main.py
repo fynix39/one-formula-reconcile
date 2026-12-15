@@ -20,6 +20,11 @@ Checklist:
 - More rows: grow both ranges (A2:B500, D2:D500); blanks ignored, duplicate paid IDs harmless.
 """
 
+MAX_CHARS = 1000  # bounty gate: entry text must stay within 1000 characters
+
+if len(TEXT) > MAX_CHARS:
+    raise SystemExit(f"entry text is {len(TEXT)} chars, over the {MAX_CHARS}-char gate")
+
 os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
+with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
     f.write(TEXT)
